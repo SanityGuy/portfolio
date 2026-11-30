@@ -27,5 +27,8 @@ This portfolio is made to showcase my work, expertise, experience, and skills as
 - [SoLMS](https://github.com/SanityGuy/solms)
 - [SkyHelp](https://github.com/SanityGuy/skyhelp)
 
+## Purpose
+This repo is shown to provide transparency and reassurance that there is no absolute bad files or written code.
+
 ## License
 This project is not licensed under any licenses.
