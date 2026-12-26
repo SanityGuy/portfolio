@@ -75,6 +75,10 @@ export const technologies = [
     icon: Go,
     color: "text-cyan-500",
   },
+  {
+    name: "C#",
+    color: "text-purple-600",
+  },
 ];
 
 export default technologies;
