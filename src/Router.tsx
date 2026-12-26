@@ -1,5 +1,6 @@
 import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import Secret from "./pages/Secret";
+import NotFound from "./pages/NotFound";
 
 import MainLayout from "./layouts/MainLayout";
 import Home from "./pages/Home";
@@ -14,12 +15,15 @@ export const router = createBrowserRouter([
       { index: true, element: <Home /> },
       { path: "projects", element: <Projects /> },
       { path: "contacts", element: <Contact /> },
-      { path: "*", element: <Home /> },
     ],
   },
   {
     path: "/washere",
     element: <Secret />,
+  },
+  {
+    path: "*",
+    element: <NotFound />,
   },
 ]);
 
