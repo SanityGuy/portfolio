@@ -23,6 +23,30 @@
   50% { transform: translateY(-14px) scale(1.02); }
 }
 
+@keyframes redPromoGlow {
+  0%, 100% {
+    box-shadow:
+      0 0 8px rgba(244, 63, 94, 0.6),
+      0 0 20px rgba(244, 63, 94, 0.35),
+      0 0 40px rgba(244, 63, 94, 0.15);
+  }
+  50% {
+    box-shadow:
+      0 0 12px rgba(244, 63, 94, 0.8),
+      0 0 32px rgba(244, 63, 94, 0.5),
+      0 0 60px rgba(244, 63, 94, 0.25);
+  }
+}
+
+@keyframes soonPulse {
+  0%, 100% {
+    box-shadow: 0 0 12px rgba(244,63,94,0.15), 0 0 24px rgba(244,63,94,0.08);
+  }
+  50% {
+    box-shadow: 0 0 16px rgba(244,63,94,0.25), 0 0 36px rgba(244,63,94,0.12);
+  }
+}   
+
 html { scroll-behavior: smooth; }
 body { margin: 0; min-width: 320px; }
 ::selection { background: #0b84ff; color: white; }

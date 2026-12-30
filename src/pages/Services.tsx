@@ -33,128 +33,130 @@ interface ServiceItem {
   features: Record<Lang, string[]>;
 }
 
+
 const SERVICES: ServiceItem[] = [
   {
     id: "website",
     index: "01",
     title: {
-      en: "Website",
-      id: "Website",
+      en: "Website Development",
+      id: "Pengembangan Website",
     },
     description: {
-      en: "Landing pages, business sites, MSMEs, company profiles, product catalogs, and more.",
-      id: "Landing page, bisnis, UMKM, company profile, katalog produk, dan lainnya.",
+      en: "Modern websites for businesses, personal portfolios, landing pages, company profiles, and product showcases. Built with responsive layouts and performance in mind.",
+      id: "Website modern untuk bisnis, portofolio pribadi, landing page, company profile, dan katalog produk. Dibangun dengan desain responsif dan memperhatikan performa.",
     },
     priceRange: {
-      IDR: "Rp 350rb - Rp 2.5jt",
-      USD: "$35 - $220",
+      IDR: "Rp 400rb – Rp 3.5jt",
+      USD: "$25 – $220",
     },
     features: {
-      en: ["Responsive Design", "Fast Loading", "SEO Ready"],
-      id: ["Desain Responsif", "Loading Cepat", "Siap SEO"],
+      en: ["Responsive Layout", "Modern UI/UX", "SEO Fundamentals"],
+      id: ["Layout Responsif", "UI/UX Modern", "Dasar SEO"],
     },
   },
   {
     id: "web-app",
     index: "02",
     title: {
-      en: "Web & App",
-      id: "Web & App",
+      en: "Web Applications & Systems",
+      id: "Aplikasi & Sistem Web",
     },
     description: {
-      en: "CRUD systems, dashboards, APIs, full-stack platforms, and custom web applications.",
-      id: "CRUD system, dashboard, API, full-stack, dan custom app.",
+      en: "Custom web applications, database-driven systems, management platforms, CRUD operations, authentication, admin dashboards, and REST APIs.",
+      id: "Aplikasi web custom, sistem berbasis database, platform manajemen, CRUD, autentikasi, dashboard admin, dan REST API.",
     },
     priceRange: {
-      IDR: "Rp 1jt - Rp 7.5jt",
-      USD: "$95 - $650",
+      IDR: "Rp 1jt – Rp 10jt",
+      USD: "$60 – $650",
     },
     features: {
-      en: ["Auth & Database", "REST API", "Admin Dashboard"],
-      id: ["Auth & Database", "REST API", "Dashboard Admin"],
+      en: ["Database Integration", "Authentication", "Backend & API"],
+      id: ["Integrasi Database", "Autentikasi", "Backend & API"],
     },
   },
   {
     id: "bot-automation",
     index: "03",
     title: {
-      en: "Bot & Automation",
-      id: "Bot & Automation",
+      en: "Bots & Automation",
+      id: "Bot & Otomatisasi",
     },
     description: {
-      en: "Discord bots, moderation tools, interactive commands, database integration, and more.",
-      id: "Discord bot, moderasi, interaktif, database, dan lainnya.",
+      en: "Custom Discord bots, interactive commands, moderation features, server utilities, database integration, and automated workflows.",
+      id: "Discord bot custom, command interaktif, fitur moderasi, utilitas server, integrasi database, dan alur kerja otomatis.",
     },
     priceRange: {
-      IDR: "Rp 200rb - Rp 1.5jt",
-      USD: "$20 - $140",
+      IDR: "Rp 200rb – Rp 2.5jt",
+      USD: "$15 – $160",
     },
     features: {
-      en: ["Custom Commands", "Database Support", "24/7 Host Ready"],
-      id: ["Command Custom", "Dukungan Database", "Siap Hosting 24/7"],
+      en: ["Custom Commands", "Database Integration", "Automation"],
+      id: ["Command Custom", "Integrasi Database", "Otomatisasi"],
     },
   },
   {
     id: "minecraft",
     index: "04",
     title: {
-      en: "Minecraft",
-      id: "Minecraft",
+      en: "Minecraft Development",
+      id: "Pengembangan Minecraft",
     },
     description: {
-      en: "Custom plugins, server setup, configuration, optimization, bug fixes, and more.",
-      id: "Plugin custom, server setup, konfigurasi, perbaikan, dan lainnya.",
+      en: "Custom Minecraft plugins, server configuration, gameplay features, plugin troubleshooting, and server optimization for Paper and Spigot.",
+      id: "Plugin Minecraft custom, konfigurasi server, fitur gameplay, troubleshooting plugin, dan optimasi server Paper dan Spigot.",
     },
     priceRange: {
-      IDR: "Rp 150rb - Rp 1.2jt",
-      USD: "$15 - $110",
+      IDR: "Rp 150rb – Rp 1jt",
+      USD: "$10 – $65",
     },
     features: {
-      en: ["Paper / Spigot", "Full Config", "Lag Optimization"],
-      id: ["Paper / Spigot", "Konfigurasi Penuh", "Optimasi Server"],
+      en: ["Paper / Spigot", "Custom Features", "Server Configuration"],
+      id: ["Paper / Spigot", "Fitur Custom", "Konfigurasi Server"],
     },
   },
   {
     id: "desktop-mobile",
     index: "05",
     title: {
-      en: "Desktop & Mobile App",
-      id: "Desktop & Mobile App",
+      en: "Desktop & Mobile Applications",
+      id: "Aplikasi Desktop & Mobile",
     },
     description: {
-      en: "Cross-platform desktop applications, mobile app prototypes, and custom utilities.",
-      id: "Aplikasi desktop, mobile (prototype), dan lainnya.",
+      en: "Custom desktop utilities, application prototypes, cross-platform concepts, and mobile MVPs designed around specific project requirements.",
+      id: "Utilitas desktop custom, prototipe aplikasi, konsep cross-platform, dan MVP mobile yang dirancang sesuai kebutuhan proyek.",
     },
     priceRange: {
-      IDR: "Rp 1.5jt - Rp 8jt",
-      USD: "$140 - $700",
+      IDR: "Rp 1jt – Rp 5jt",
+      USD: "$60 – $320",
     },
     features: {
-      en: ["Modern UI", "Prototype / MVP", "Clean Codebase"],
-      id: ["UI Modern", "Prototype / MVP", "Kode Rapi"],
+      en: ["Custom Functionality", "Modern Interfaces", "Prototype / MVP"],
+      id: ["Fungsionalitas Custom", "Antarmuka Modern", "Prototype / MVP"],
     },
   },
   {
     id: "maintenance",
     index: "06",
     title: {
-      en: "Maintenance",
-      id: "Maintenance",
+      en: "Maintenance & Technical Support",
+      id: "Maintenance & Dukungan Teknis",
     },
     description: {
-      en: "Bug fixes, feature updates, deployment setup, and technical troubleshooting.",
-      id: "Bug fix, update fitur, deploy, dan troubleshooting.",
+      en: "Existing project maintenance, bug fixing, feature improvements, deployment assistance, performance checks, and technical troubleshooting.",
+      id: "Maintenance proyek, perbaikan bug, peningkatan fitur, bantuan deployment, pengecekan performa, dan troubleshooting teknis.",
     },
     priceRange: {
-      IDR: "Rp 100rb - Rp 1jt",
-      USD: "$15 - $95",
+      IDR: "Rp 100rb – Rp 1jt",
+      USD: "$10 – $65",
     },
     features: {
-      en: ["Quick Fixes", "Deployment", "Performance Check"],
-      id: ["Perbaikan Cepat", "Deployment", "Cek Performa"],
+      en: ["Bug Fixes", "Feature Improvements", "Deployment Support"],
+      id: ["Perbaikan Bug", "Peningkatan Fitur", "Bantuan Deployment"],
     },
   },
 ];
+   
 
 const PAYMENT_METHODS = [
   {
@@ -195,6 +197,7 @@ const PAYMENT_METHODS = [
   },
 ];
 
+
 const COPY = {
   en: {
     navServices: "Services",
@@ -204,10 +207,10 @@ const COPY = {
     navContact: "Contact",
     heroTitle: "Websites, Apps, Bots &",
     heroAccent: "Digital Solutions",
-    heroSub: "From business websites to custom Minecraft plugins, built cleanly and reliably. Your idea, our digital solution.",
-    estimateLabel: "Estimated range",
-    estimateNote: "Prices are estimates and depend on project scope.",
-    inquireBtn: "Discuss",
+    heroSub: "Custom websites, web applications, automation tools, and software solutions built around your needs. From concept to deployment, focused on functionality and quality.",
+    estimateLabel: "Starting estimate",
+    estimateNote: "Final pricing depends on project requirements, complexity, and development scope.",
+    inquireBtn: "Discuss Project",
     promoLabel: "LIMITED OFFER",
     promoMain: "30% OFF",
     promoMainSub: "for the first 3 clients",
@@ -216,25 +219,33 @@ const COPY = {
     promoReferral: "10% OFF",
     promoReferralSub: "for referral clients",
     paymentsTitle: "Supported Payment Methods",
-    paymentsSub: "Flexible local and regional payment options for smooth transactions.",
-    soonBadge: "Not Yet",
+    paymentsSub: "Convenient local and regional payment options for your projects.",
+    soonBadge: "Coming Soon",
     ossLabel: "OPEN SOURCE",
-    ossTitle: "Interested in my open source?",
-    ossDesc: "Explore my public repositories, tools, web apps, and experiments on GitHub.",
-    ossBtn: "View GitHub",
-    contactTitle: "Quick Contacts",
-    contactSub: "Reach out directly on your preferred platform for a fast response.",
-    waDesc: "Fastest reply for project inquiries",
-    dcDesc: "Direct message or server discussions",
-    tgDesc: "Quick chat & file sharing",
-    footerTagline: "Build. Break. Learn. Repeat",
+    ossTitle: "Explore My Open Source Projects",
+    ossDesc: "Discover my public repositories, development tools, web applications, and experiments on GitHub.",
+    ossBtn: "Explore GitHub",
+    contactTitle: "Get in Touch",
+    contactSub: "Have a project in mind? Reach out through your preferred platform.",
+    waDesc: "For project inquiries and consultations",
+    dcDesc: "Direct messages and community discussions",
+    tgDesc: "Quick messaging and file sharing",
+    footerTagline: "Build. Break. Learn. Repeat.",
     footerRights: "All rights reserved.",
     trust: [
-      { value: "01", label: "Structured Workflow" },
+      { value: "01", label: "Structured Development" },
       { value: "02", label: "Modern & Responsive" },
-      { value: "03", label: "Clear & Fast Comms" },
-      { value: "04", label: "Fair & Transparent" },
+      { value: "03", label: "Clear Communication" },
+      { value: "04", label: "Transparent Pricing" },
     ],
+
+    promoTerms: "PROMOTION TERMS",
+    promoTermsList: [
+    "Promotions cannot be combined or stacked with other discounts.",
+    "Referral discounts require valid referral proof from a previous client.",
+    "Friends & family discounts are granted at the developer's discretion.",
+    ],
+
   },
   id: {
     navServices: "Layanan",
@@ -242,45 +253,102 @@ const COPY = {
     navPayments: "Pembayaran",
     navOpenSource: "Open Source",
     navContact: "Kontak",
-    heroTitle: "Pembuatan Website, Aplikasi, Bot &",
-    heroAccent: "Solusi Digital Lainnya",
-    heroSub: "Dari website bisnis sampai plugin Minecraft, semua bisa. Ide kamu, solusi digital kami.",
-    estimateLabel: "Estimasi harga",
-    estimateNote: "Harga masih estimasi dan menyesuaikan tingkat kesulitan proyek.",
-    inquireBtn: "Konsultasi",
-    promoLabel: "PROMO SPESIAL",
-    promoMain: "30% OFF",
+    heroTitle: "Website, Aplikasi, Bot &",
+    heroAccent: "Solusi Digital",
+    heroSub: "Pembuatan website, aplikasi web, tools otomatisasi, dan solusi software sesuai kebutuhanmu. Dari perencanaan hingga deployment, dengan fokus pada fungsionalitas dan kualitas.",
+    estimateLabel: "Estimasi mulai dari",
+    estimateNote: "Harga akhir menyesuaikan kebutuhan, kompleksitas, dan ruang lingkup proyek.",
+    inquireBtn: "Diskusikan Proyek",
+    promoLabel: "PROMO TERBATAS",
+    promoMain: "DISKON 30%",
     promoMainSub: "untuk 3 klien pertama",
-    promoFriends: "10% OFF",
+    promoFriends: "DISKON 10%",
     promoFriendsSub: "untuk teman & keluarga",
-    promoReferral: "10% OFF",
+    promoReferral: "DISKON 10%",
     promoReferralSub: "untuk klien referral",
     paymentsTitle: "Metode Pembayaran",
-    paymentsSub: "Pilihan pembayaran lokal dan regional yang fleksibel dan mudah.",
-    soonBadge: "Belum Ada",
+    paymentsSub: "Pilihan pembayaran lokal dan regional yang praktis untuk proyekmu.",
+    soonBadge: "Segera Hadir",
     ossLabel: "OPEN SOURCE",
-    ossTitle: "Tertarik dengan proyek open source saya?",
-    ossDesc: "Lihat repositori publik, tools, aplikasi web, dan eksperimen kode saya di GitHub.",
-    ossBtn: "Buka GitHub",
-    contactTitle: "Kontak Cepat",
-    contactSub: "Hubungi langsung lewat platform pilihanmu untuk respon lebih cepat.",
-    waDesc: "Respon paling cepat untuk tanya proyek",
-    dcDesc: "Direct message atau diskusi server",
-    tgDesc: "Chat cepat & kirim file",
-    footerTagline: "Build. Break. Learn. Repeat",
+    ossTitle: "Jelajahi Proyek Open Source Saya",
+    ossDesc: "Temukan repositori publik, tools pengembangan, aplikasi web, dan eksperimen kode saya di GitHub.",
+    ossBtn: "Jelajahi GitHub",
+    contactTitle: "Hubungi Saya",
+    contactSub: "Punya ide proyek? Hubungi saya melalui platform pilihanmu.",
+    waDesc: "Untuk konsultasi dan pertanyaan proyek",
+    dcDesc: "Pesan langsung dan diskusi komunitas",
+    tgDesc: "Pesan cepat dan berbagi file",
+    footerTagline: "Build. Break. Learn. Repeat.",
     footerRights: "Hak cipta dilindungi.",
     trust: [
-      { value: "01", label: "Pengerjaan Terstruktur" },
-      { value: "02", label: "Desain Modern & Responsif" },
-      { value: "03", label: "Komunikasi Jelas & Cepat" },
-      { value: "04", label: "Harga Ramah & Transparan" },
+      { value: "01", label: "Pengembangan Terstruktur" },
+      { value: "02", label: "Modern & Responsif" },
+      { value: "03", label: "Komunikasi Jelas" },
+      { value: "04", label: "Harga Transparan" },
     ],
+
+
+    promoTerms: "KETENTUAN PROMO",
+    promoTermsList: [
+    "Promo tidak dapat digabungkan dengan diskon lainnya.",
+    "Diskon referral memerlukan bukti referral yang valid dari klien sebelumnya.",
+    "Diskon teman & keluarga diberikan berdasarkan pertimbangan developer.",
+    ],
+
   },
 };
 
+
+function detectLanguage(): Lang {
+  if (typeof navigator === "undefined") return "en";
+  const candidates = [
+    ...(navigator.languages ?? []),
+    navigator.language ?? "",
+  ].filter(Boolean);
+
+  const isIndonesian = candidates.some((locale) =>
+    locale.toLowerCase().startsWith("id")
+  );
+
+  return isIndonesian ? "id" : "en";
+}
+
+function detectCurrency(): Currency {
+  if (typeof Intl === "undefined" || typeof navigator === "undefined") {
+    return "USD";
+  }
+
+  try {
+    const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone ?? "";
+    const idTimeZones = [
+      "Asia/Jakarta",
+      "Asia/Pontianak",
+      "Asia/Makassar",
+      "Asia/Jayapura",
+    ];
+    if (idTimeZones.includes(timeZone)) {
+      return "IDR";
+    }
+  } catch {
+    // Ignore timezone detection failure
+  }
+
+  const locales = [
+    ...(navigator.languages ?? []),
+    navigator.language ?? "",
+  ].filter(Boolean);
+
+  const isIndonesiaLocale = locales.some((locale) => {
+    const normalized = locale.replace("_", "-").toLowerCase();
+    return normalized === "id" || normalized.endsWith("-id");
+  });
+
+  return isIndonesiaLocale ? "IDR" : "USD";
+}
+
 export default function ServicesPage() {
-  const [lang, setLang] = useState<Lang>("en");
-  const [currency, setCurrency] = useState<Currency>("IDR");
+  const [lang, setLang] = useState<Lang>(() => detectLanguage());
+  const [currency, setCurrency] = useState<Currency>(() => detectCurrency());
   const [dark, setDark] = useState(true);
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -530,8 +598,10 @@ export default function ServicesPage() {
         >
           <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <span className="inline-block rounded-md bg-brand-accent2/10 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-widest text-brand-accent2">
-                {t.promoLabel}
+              <span className="relative inline-block overflow-hidden rounded-md px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-widest bg-gradient-to-br from-rose-600 to-rose-500 text-white [animation:redPromoGlow_2.5s_ease-in-out_infinite]">
+                <span className="absolute inset-x-0 top-0 h-px bg-white/40" />
+                <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/20 to-transparent [animation:shimmer_3s_ease-in-out_infinite]" />
+                <span className="relative">{t.promoLabel}</span>
               </span>
               <div className="mt-2 text-4xl font-extrabold tracking-tight text-brand-accent sm:text-5xl">
                 {t.promoMain}
@@ -562,6 +632,26 @@ export default function ServicesPage() {
             </div>
           </div>
         </section>
+
+
+        <div className="mt-4 rounded-lg border border-slate-200 bg-slate-50/80 p-4 dark:border-slate-800 dark:bg-slate-900/50">
+        <h3 className="text-xs font-bold tracking-wider text-slate-700 dark:text-slate-300">
+            {t.promoTerms}
+        </h3>
+
+        <ul className="mt-2 space-y-1.5">
+            {t.promoTermsList.map((term, index) => (
+            <li
+                key={index}
+                className="flex gap-2 text-xs leading-relaxed text-slate-500 dark:text-slate-400"
+            >
+                <span className="shrink-0 text-brand-accent">•</span>
+                {term}
+            </li>
+            ))}
+        </ul>
+        </div>
+
 
         <section className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
           {t.trust.map((item) => (
@@ -612,9 +702,7 @@ export default function ServicesPage() {
                   </div>
 
                   {method.soon && (
-                    <span className="rounded-full border border-rose-200 bg-rose-100/70 px-2.5 py-0.5 text-[11px] font-semibold text-red-600 dark:border-rose-700 dark:bg-rose-800/30 dark:text-red-300">
-                      {t.soonBadge}
-                    </span>
+                    <span className="relative inline-block overflow-hidden rounded-full border border-rose-200/60 bg-gradient-to-br from-rose-100/80 to-rose-50/60 px-2.5 py-0.5 text-[11px] font-semibold text-rose-600 shadow-[0_0_12px_rgba(244,63,94,0.15),0_0_24px_rgba(244,63,94,0.08)] dark:border-rose-700/50 dark:from-rose-900/40 dark:to-rose-800/20 dark:text-rose-300 dark:shadow-[0_0_12px_rgba(244,63,94,0.2),0_0_24px_rgba(244,63,94,0.1)] [animation:soonPulse_4s_ease-in-out_infinite]"><span className="relative">{t.soonBadge}</span></span>   
                   )}
                 </div>
               );
