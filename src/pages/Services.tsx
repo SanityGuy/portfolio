@@ -1,16 +1,22 @@
 import { useState, useEffect } from "react";
 import {
-  ArrowRight,
-  Sun,
-  Moon,
-  Github,
-  Send,
-  MessageCircle,
-  Bot,
-  ExternalLink,
-  Menu,
-  X,
-} from "lucide-react";
+  FiArrowRight,
+  FiSun,
+  FiMoon,
+  FiExternalLink,
+  FiMenu,
+  FiX,
+} from "react-icons/fi";
+import {
+  FaWhatsapp,
+  FaDiscord,
+  FaTelegramPlane,
+  FaGithub,
+  FaUniversity,
+  FaWallet,
+  FaPaypal,
+  FaHeart,
+} from "react-icons/fa";
 
 type Lang = "en" | "id";
 type Currency = "IDR" | "USD";
@@ -150,10 +156,50 @@ const SERVICES: ServiceItem[] = [
   },
 ];
 
+const PAYMENT_METHODS = [
+  {
+    name: "GoPay",
+    detail: { en: "E-Wallet (Indonesia)", id: "E-Wallet (Indonesia)" },
+    icon: FaWallet,
+    soon: false,
+  },
+  {
+    name: "DANA",
+    detail: { en: "E-Wallet (Indonesia)", id: "E-Wallet (Indonesia)" },
+    icon: FaWallet,
+    soon: false,
+  },
+  {
+    name: "saweria.co",
+    detail: { en: "QRIS & Support Link", id: "QRIS & Link Dukungan" },
+    icon: FaHeart,
+    soon: false,
+  },
+  {
+    name: "Bank Transfer",
+    detail: { en: "BNI / BCA / CIMB", id: "BNI / BCA / CIMB" },
+    icon: FaUniversity,
+    soon: false,
+  },
+  {
+    name: "TNG",
+    detail: { en: "Touch 'n Go eWallet", id: "Touch 'n Go eWallet" },
+    icon: FaWallet,
+    soon: false,
+  },
+  {
+    name: "PayPal",
+    detail: { en: "International Payments", id: "Pembayaran Internasional" },
+    icon: FaPaypal,
+    soon: true,
+  },
+];
+
 const COPY = {
   en: {
     navServices: "Services",
     navPromo: "Promo",
+    navPayments: "Payments",
     navOpenSource: "Open Source",
     navContact: "Contact",
     heroTitle: "Websites, Apps, Bots &",
@@ -169,6 +215,9 @@ const COPY = {
     promoFriendsSub: "for friends & family",
     promoReferral: "10% OFF",
     promoReferralSub: "for referral clients",
+    paymentsTitle: "Supported Payment Methods",
+    paymentsSub: "Flexible local and regional payment options for smooth transactions.",
+    soonBadge: "Not Yet",
     ossLabel: "OPEN SOURCE",
     ossTitle: "Interested in my open source?",
     ossDesc: "Explore my public repositories, tools, web apps, and experiments on GitHub.",
@@ -190,6 +239,7 @@ const COPY = {
   id: {
     navServices: "Layanan",
     navPromo: "Promo",
+    navPayments: "Pembayaran",
     navOpenSource: "Open Source",
     navContact: "Kontak",
     heroTitle: "Pembuatan Website, Aplikasi, Bot &",
@@ -205,6 +255,9 @@ const COPY = {
     promoFriendsSub: "untuk teman & keluarga",
     promoReferral: "10% OFF",
     promoReferralSub: "untuk klien referral",
+    paymentsTitle: "Metode Pembayaran",
+    paymentsSub: "Pilihan pembayaran lokal dan regional yang fleksibel dan mudah.",
+    soonBadge: "Belum Ada",
     ossLabel: "OPEN SOURCE",
     ossTitle: "Tertarik dengan proyek open source saya?",
     ossDesc: "Lihat repositori publik, tools, aplikasi web, dan eksperimen kode saya di GitHub.",
@@ -245,17 +298,17 @@ export default function ServicesPage() {
     lang === "en" ? "https://wa.link/3oa828" : "https://wa.link/1d7mwg";
 
   return (
-    <div className="min-h-screen bg-brand-lightBg font-sans text-slate-900 transition-colors duration-300 dark:bg-brand-darkBg dark:text-slate-100">
-      <header className="sticky top-0 z-50 border-b border-slate-200 bg-brand-lightBg/90 backdrop-blur-md transition-colors duration-300 dark:border-slate-800/80 dark:bg-brand-darkBg/90">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
+    <div className="min-h-screen bg-brand-lightBg font-sans text-slate-900 antialiased transition-colors duration-300 dark:bg-brand-darkBg dark:text-slate-100">
+      <header className="sticky top-0 z-50 border-b border-slate-200/90 bg-brand-lightBg/90 shadow-sm backdrop-blur-md transition-colors duration-300 dark:border-slate-800/80 dark:bg-brand-darkBg/90">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:px-8">
           <a
             href="#top"
             className="shrink-0 text-base font-extrabold tracking-tight text-slate-900 transition-opacity hover:opacity-80 dark:text-white sm:text-lg"
           >
-            SOUYAN<span className="text-brand-accent ml-[2px]">DEV</span>
+            SOUYAN<span className="ml-[2px] text-brand-accent">DEV</span>
           </a>
 
-          <nav className="hidden items-center gap-7 md:flex">
+          <nav className="hidden items-center gap-6 md:flex">
             <a
               href="#services"
               className="text-sm font-medium text-slate-600 transition-colors hover:text-brand-accent dark:text-slate-300 dark:hover:text-brand-accent"
@@ -267,6 +320,12 @@ export default function ServicesPage() {
               className="text-sm font-medium text-slate-600 transition-colors hover:text-brand-accent dark:text-slate-300 dark:hover:text-brand-accent"
             >
               {t.navPromo}
+            </a>
+            <a
+              href="#payments"
+              className="text-sm font-medium text-slate-600 transition-colors hover:text-brand-accent dark:text-slate-300 dark:hover:text-brand-accent"
+            >
+              {t.navPayments}
             </a>
             <a
               href="#open-source"
@@ -286,16 +345,16 @@ export default function ServicesPage() {
             <div
               role="group"
               aria-label="Language"
-              className="inline-flex items-center rounded-lg border border-slate-200 bg-white p-0.5 dark:border-slate-800 dark:bg-slate-900"
+              className="inline-flex items-center rounded-lg border border-slate-200 bg-white p-0.5 shadow-sm dark:border-slate-800 dark:bg-slate-900"
             >
               {(["en", "id"] as Lang[]).map((option) => (
                 <button
                   key={option}
                   type="button"
                   onClick={() => setLang(option)}
-                  className={`rounded-md px-2 py-1 font-mono text-[11px] font-bold uppercase transition-colors duration-200 sm:px-2.5 ${
+                  className={`rounded-md px-2 py-1 text-[11px] font-bold uppercase tracking-wide transition-all duration-200 sm:px-2.5 ${
                     lang === option
-                      ? "bg-brand-accent text-white"
+                      ? "bg-brand-accent text-white shadow-sm"
                       : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
                   }`}
                 >
@@ -307,16 +366,16 @@ export default function ServicesPage() {
             <div
               role="group"
               aria-label="Currency"
-              className="inline-flex items-center rounded-lg border border-slate-200 bg-white p-0.5 dark:border-slate-800 dark:bg-slate-900"
+              className="inline-flex items-center rounded-lg border border-slate-200 bg-white p-0.5 shadow-sm dark:border-slate-800 dark:bg-slate-900"
             >
               {(["IDR", "USD"] as Currency[]).map((option) => (
                 <button
                   key={option}
                   type="button"
                   onClick={() => setCurrency(option)}
-                  className={`rounded-md px-2 py-1 font-mono text-[11px] font-bold transition-colors duration-200 sm:px-2.5 ${
+                  className={`rounded-md px-2 py-1 text-[11px] font-bold tracking-wide transition-all duration-200 sm:px-2.5 ${
                     currency === option
-                      ? "bg-brand-accent2 text-white"
+                      ? "bg-brand-accent text-white shadow-sm"
                       : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
                   }`}
                 >
@@ -329,50 +388,57 @@ export default function ServicesPage() {
               type="button"
               onClick={() => setDark((prev) => !prev)}
               aria-label="Toggle theme"
-              className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 transition-colors duration-200 hover:border-brand-accent hover:text-brand-accent dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200"
+              className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 shadow-sm transition-colors duration-200 hover:border-brand-accent hover:text-brand-accent dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200"
             >
-              {dark ? <Sun size={15} /> : <Moon size={15} />}
+              {dark ? <FiSun size={15} /> : <FiMoon size={15} />}
             </button>
 
             <button
               type="button"
               onClick={() => setMenuOpen((prev) => !prev)}
               aria-label="Toggle menu"
-              className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 transition-colors duration-200 hover:border-brand-accent hover:text-brand-accent dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 md:hidden"
+              className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 shadow-sm transition-colors duration-200 hover:border-brand-accent hover:text-brand-accent dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 md:hidden"
             >
-              {menuOpen ? <X size={16} /> : <Menu size={16} />}
+              {menuOpen ? <FiX size={16} /> : <FiMenu size={16} />}
             </button>
           </div>
         </div>
 
         {menuOpen && (
           <nav className="border-t border-slate-200 bg-brand-lightBg px-4 py-3 dark:border-slate-800 dark:bg-brand-darkBg md:hidden">
-            <div className="flex flex-col gap-2">
+            <div className="flex flex-col gap-1.5">
               <a
                 href="#services"
                 onClick={() => setMenuOpen(false)}
-                className="rounded-lg px-2 py-2 text-sm font-medium text-slate-700 hover:bg-slate-200/60 dark:text-slate-200 dark:hover:bg-slate-800/60"
+                className="rounded-lg px-2.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-200/60 dark:text-slate-200 dark:hover:bg-slate-800/60"
               >
                 {t.navServices}
               </a>
               <a
                 href="#promo"
                 onClick={() => setMenuOpen(false)}
-                className="rounded-lg px-2 py-2 text-sm font-medium text-slate-700 hover:bg-slate-200/60 dark:text-slate-200 dark:hover:bg-slate-800/60"
+                className="rounded-lg px-2.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-200/60 dark:text-slate-200 dark:hover:bg-slate-800/60"
               >
                 {t.navPromo}
               </a>
               <a
+                href="#payments"
+                onClick={() => setMenuOpen(false)}
+                className="rounded-lg px-2.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-200/60 dark:text-slate-200 dark:hover:bg-slate-800/60"
+              >
+                {t.navPayments}
+              </a>
+              <a
                 href="#open-source"
                 onClick={() => setMenuOpen(false)}
-                className="rounded-lg px-2 py-2 text-sm font-medium text-slate-700 hover:bg-slate-200/60 dark:text-slate-200 dark:hover:bg-slate-800/60"
+                className="rounded-lg px-2.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-200/60 dark:text-slate-200 dark:hover:bg-slate-800/60"
               >
                 {t.navOpenSource}
               </a>
               <a
                 href="#contact"
                 onClick={() => setMenuOpen(false)}
-                className="rounded-lg px-2 py-2 text-sm font-medium text-slate-700 hover:bg-slate-200/60 dark:text-slate-200 dark:hover:bg-slate-800/60"
+                className="rounded-lg px-2.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-200/60 dark:text-slate-200 dark:hover:bg-slate-800/60"
               >
                 {t.navContact}
               </a>
@@ -398,15 +464,15 @@ export default function ServicesPage() {
 
         <section
           id="services"
-          className="mt-12 grid scroll-mt-24 grid-cols-1 gap-4 sm:mt-14 sm:grid-cols-2 lg:grid-cols-3"
+          className="mt-12 grid scroll-mt-24 grid-cols-1 gap-5 sm:mt-14 sm:grid-cols-2 lg:grid-cols-3"
         >
           {SERVICES.map((service) => (
             <article
               key={service.id}
-              className="group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-6 transition-all duration-200 hover:-translate-y-1 hover:border-brand-accent/60 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900/70"
+              className="group flex flex-col justify-between rounded-xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-brand-accent/60 hover:shadow-lg dark:border-slate-800 dark:bg-slate-900/75 dark:shadow-black/20"
             >
               <div>
-                <span className="font-mono text-xs font-semibold text-brand-accent">
+                <span className="text-xs font-bold tracking-wider text-brand-accent">
                   {service.index}
                 </span>
 
@@ -422,7 +488,7 @@ export default function ServicesPage() {
                   {service.features[lang].map((feature) => (
                     <li
                       key={feature}
-                      className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 font-mono text-[11px] font-medium text-slate-700 dark:border-slate-700/80 dark:bg-slate-800/70 dark:text-slate-300"
+                      className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-[11px] font-medium text-slate-700 dark:border-slate-700/80 dark:bg-slate-800/70 dark:text-slate-300"
                     >
                       {feature}
                     </li>
@@ -432,10 +498,10 @@ export default function ServicesPage() {
 
               <div className="mt-6 flex items-end justify-between border-t border-slate-100 pt-4 dark:border-slate-800">
                 <div>
-                  <span className="block font-mono text-[10px] font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                  <span className="block text-[11px] font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
                     {t.estimateLabel}
                   </span>
-                  <span className="font-mono text-sm font-bold text-slate-900 dark:text-white sm:text-base">
+                  <span className="text-sm font-bold tracking-tight text-slate-900 dark:text-white sm:text-base">
                     {service.priceRange[currency]}
                   </span>
                 </div>
@@ -447,27 +513,27 @@ export default function ServicesPage() {
                   className="inline-flex items-center gap-1.5 text-xs font-semibold text-brand-accent transition-transform duration-200 group-hover:translate-x-1"
                 >
                   <span>{t.inquireBtn}</span>
-                  <ArrowRight size={14} />
+                  <FiArrowRight size={14} />
                 </a>
               </div>
             </article>
           ))}
         </section>
 
-        <p className="mt-3 text-right font-mono text-xs text-slate-500 dark:text-slate-400">
+        <p className="mt-3 text-right text-xs font-medium text-slate-500 dark:text-slate-400">
           * {t.estimateNote}
         </p>
 
         <section
           id="promo"
-          className="mt-14 scroll-mt-24 rounded-xl border border-brand-accent2/40 bg-white p-6 transition-colors duration-200 dark:border-brand-accent2/40 dark:bg-slate-900/80 sm:p-8"
+          className="mt-14 scroll-mt-24 rounded-xl border border-brand-accent/30 bg-white p-6 shadow-md transition-colors duration-200 dark:border-brand-accent/30 dark:bg-slate-900/80 dark:shadow-black/25 sm:p-8"
         >
           <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-brand-accent2">
+              <span className="inline-block rounded-md bg-brand-accent2/10 px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-widest text-brand-accent2">
                 {t.promoLabel}
               </span>
-              <div className="mt-1 text-4xl font-extrabold tracking-tight text-brand-accent sm:text-5xl">
+              <div className="mt-2 text-4xl font-extrabold tracking-tight text-brand-accent sm:text-5xl">
                 {t.promoMain}
               </div>
               <p className="mt-1 text-sm font-medium text-slate-600 dark:text-slate-300">
@@ -476,8 +542,8 @@ export default function ServicesPage() {
             </div>
 
             <div className="grid grid-cols-1 gap-4 border-t border-slate-200 pt-5 dark:border-slate-800 sm:grid-cols-2 lg:col-span-7 lg:border-l lg:border-t-0 lg:pl-8 lg:pt-0">
-              <div className="rounded-lg border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950/60">
-                <div className="font-mono text-xl font-bold text-slate-900 dark:text-white">
+              <div className="rounded-lg border border-slate-200 bg-slate-50 p-4 shadow-sm dark:border-slate-800 dark:bg-slate-950/60">
+                <div className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
                   {t.promoFriends}
                 </div>
                 <div className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
@@ -485,8 +551,8 @@ export default function ServicesPage() {
                 </div>
               </div>
 
-              <div className="rounded-lg border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950/60">
-                <div className="font-mono text-xl font-bold text-slate-900 dark:text-white">
+              <div className="rounded-lg border border-slate-200 bg-slate-50 p-4 shadow-sm dark:border-slate-800 dark:bg-slate-950/60">
+                <div className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
                   {t.promoReferral}
                 </div>
                 <div className="mt-0.5 text-xs text-slate-600 dark:text-slate-400">
@@ -497,13 +563,13 @@ export default function ServicesPage() {
           </div>
         </section>
 
-        <section className="mt-6 grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <section className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
           {t.trust.map((item) => (
             <div
               key={item.label}
-              className="rounded-xl border border-slate-200 bg-white px-4 py-4 dark:border-slate-800 dark:bg-slate-900/60"
+              className="rounded-xl border border-slate-200 bg-white px-4 py-4 shadow-sm dark:border-slate-800 dark:bg-slate-900/65 dark:shadow-black/20"
             >
-              <span className="font-mono text-xs font-bold text-brand-accent">
+              <span className="text-xs font-bold tracking-wider text-brand-accent">
                 {item.value}
               </span>
               <div className="mt-1 text-xs font-semibold text-slate-800 dark:text-slate-200 sm:text-sm">
@@ -513,12 +579,55 @@ export default function ServicesPage() {
           ))}
         </section>
 
+        <section id="payments" className="mt-14 scroll-mt-24">
+          <div className="mb-5">
+            <h2 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-3xl">
+              {t.paymentsTitle}
+            </h2>
+            <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+              {t.paymentsSub}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+            {PAYMENT_METHODS.map((method) => {
+              const Icon = method.icon;
+              return (
+                <div
+                  key={method.name}
+                  className="flex items-center justify-between rounded-xl border border-slate-200 bg-white p-4 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-accent/50 hover:shadow-md dark:border-slate-800 dark:bg-slate-900/70 dark:shadow-black/20"
+                >
+                  <div className="flex items-center gap-3.5">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 text-brand-accent dark:border-slate-700/80 dark:bg-slate-800/80">
+                      <Icon size={18} />
+                    </div>
+                    <div>
+                      <div className="text-sm font-bold text-slate-900 dark:text-white">
+                        {method.name}
+                      </div>
+                      <div className="text-xs text-slate-500 dark:text-slate-400">
+                        {method.detail[lang]}
+                      </div>
+                    </div>
+                  </div>
+
+                  {method.soon && (
+                    <span className="rounded-full border border-rose-200 bg-rose-100/70 px-2.5 py-0.5 text-[11px] font-semibold text-red-600 dark:border-rose-700 dark:bg-rose-800/30 dark:text-red-300">
+                      {t.soonBadge}
+                    </span>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
         <section
           id="open-source"
-          className="mt-14 flex scroll-mt-24 flex-col items-start justify-between gap-6 rounded-xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900/70 sm:flex-row sm:items-center sm:p-8"
+          className="mt-14 flex scroll-mt-24 flex-col items-start justify-between gap-6 rounded-xl border border-slate-200 bg-white p-6 shadow-md dark:border-slate-800 dark:bg-slate-900/75 dark:shadow-black/20 sm:flex-row sm:items-center sm:p-8"
         >
           <div className="max-w-xl">
-            <span className="font-mono text-[11px] font-bold uppercase tracking-widest text-brand-accent">
+            <span className="text-[11px] font-bold uppercase tracking-widest text-brand-accent">
               {t.ossLabel}
             </span>
             <h2 className="mt-1.5 text-xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-2xl">
@@ -533,11 +642,11 @@ export default function ServicesPage() {
             href="https://github.com/SanityGuy"
             target="_blank"
             rel="noreferrer"
-            className="group inline-flex shrink-0 items-center gap-2 rounded-lg border border-brand-accent/40 bg-brand-accent/10 px-5 py-2.5 text-sm font-semibold text-brand-accent transition-all duration-200 hover:border-brand-accent hover:bg-brand-accent hover:text-white"
+            className="group inline-flex shrink-0 items-center gap-2 rounded-lg border border-brand-accent/40 bg-brand-accent/10 px-5 py-2.5 text-sm font-semibold text-brand-accent shadow-sm transition-all duration-200 hover:border-brand-accent hover:bg-brand-accent hover:text-white hover:shadow-md"
           >
-            <Github size={16} />
+            <FaGithub size={16} />
             <span>{t.ossBtn}</span>
-            <ExternalLink
+            <FiExternalLink
               size={14}
               className="transition-transform duration-200 group-hover:translate-x-0.5"
             />
@@ -559,11 +668,11 @@ export default function ServicesPage() {
               href={whatsappUrl}
               target="_blank"
               rel="noreferrer"
-              className="group flex items-center justify-between rounded-xl border border-slate-200 bg-white p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-accent hover:shadow-md dark:border-slate-800 dark:bg-slate-900/70"
+              className="group flex items-center justify-between rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-accent hover:shadow-lg dark:border-slate-800 dark:bg-slate-900/75 dark:shadow-black/20"
             >
               <div className="flex items-center gap-3.5">
-                <MessageCircle
-                  size={20}
+                <FaWhatsapp
+                  size={21}
                   className="shrink-0 text-brand-accent"
                 />
                 <div>
@@ -575,7 +684,7 @@ export default function ServicesPage() {
                   </div>
                 </div>
               </div>
-              <ArrowRight
+              <FiArrowRight
                 size={16}
                 className="shrink-0 text-slate-400 transition-all duration-200 group-hover:translate-x-1 group-hover:text-brand-accent"
               />
@@ -585,10 +694,13 @@ export default function ServicesPage() {
               href="https://discord.com/users/1436726212301947010/"
               target="_blank"
               rel="noreferrer"
-              className="group flex items-center justify-between rounded-xl border border-slate-200 bg-white p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-accent2 hover:shadow-md dark:border-slate-800 dark:bg-slate-900/70"
+              className="group flex items-center justify-between rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-accent hover:shadow-lg dark:border-slate-800 dark:bg-slate-900/75 dark:shadow-black/20"
             >
               <div className="flex items-center gap-3.5">
-                <Bot size={20} className="shrink-0 text-brand-accent2" />
+                <FaDiscord
+                  size={21}
+                  className="shrink-0 text-brand-accent"
+                />
                 <div>
                   <div className="text-sm font-bold text-slate-900 dark:text-white sm:text-base">
                     Discord
@@ -598,9 +710,9 @@ export default function ServicesPage() {
                   </div>
                 </div>
               </div>
-              <ArrowRight
+              <FiArrowRight
                 size={16}
-                className="shrink-0 text-slate-400 transition-all duration-200 group-hover:translate-x-1 group-hover:text-brand-accent2"
+                className="shrink-0 text-slate-400 transition-all duration-200 group-hover:translate-x-1 group-hover:text-brand-accent"
               />
             </a>
 
@@ -608,10 +720,13 @@ export default function ServicesPage() {
               href="https://t.me/souyanka404"
               target="_blank"
               rel="noreferrer"
-              className="group flex items-center justify-between rounded-xl border border-slate-200 bg-white p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-accent hover:shadow-md dark:border-slate-800 dark:bg-slate-900/70"
+              className="group flex items-center justify-between rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-accent hover:shadow-lg dark:border-slate-800 dark:bg-slate-900/75 dark:shadow-black/20"
             >
               <div className="flex items-center gap-3.5">
-                <Send size={20} className="shrink-0 text-brand-accent" />
+                <FaTelegramPlane
+                  size={21}
+                  className="shrink-0 text-brand-accent"
+                />
                 <div>
                   <div className="text-sm font-bold text-slate-900 dark:text-white sm:text-base">
                     Telegram
@@ -621,7 +736,7 @@ export default function ServicesPage() {
                   </div>
                 </div>
               </div>
-              <ArrowRight
+              <FiArrowRight
                 size={16}
                 className="shrink-0 text-slate-400 transition-all duration-200 group-hover:translate-x-1 group-hover:text-brand-accent"
               />
@@ -630,13 +745,13 @@ export default function ServicesPage() {
         </section>
       </main>
 
-      <footer className="border-t border-slate-200 bg-white/70 dark:border-slate-800/80 dark:bg-slate-950/60">
+      <footer className="border-t border-slate-200 bg-white/80 dark:border-slate-800/80 dark:bg-slate-950/70">
         <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-3 px-4 py-8 text-center sm:flex-row sm:px-6 sm:text-left lg:px-8">
           <div>
             <div className="text-sm font-extrabold tracking-tight text-slate-900 dark:text-white">
-              SOUYAN<span className="text-brand-accent ml-[2px]">DEV</span>
+              SOUYAN<span className="ml-[2px] text-brand-accent">DEV</span>
             </div>
-            <div className="mt-1 font-mono text-xs text-slate-500 dark:text-slate-400">
+            <div className="mt-1 text-xs font-medium text-slate-500 dark:text-slate-400">
               {t.footerTagline}
             </div>
           </div>
