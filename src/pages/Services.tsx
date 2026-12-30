@@ -17,6 +17,10 @@ import {
   FaPaypal,
   FaHeart,
 } from "react-icons/fa";
+import { ArrowLeft } from "lucide-react";
+import { Link } from "react-router-dom";
+
+import logoUrl from "/android-chrome-192x192.png";
 
 type Lang = "en" | "id";
 type Currency = "IDR" | "USD";
@@ -361,69 +365,82 @@ export default function ServicesPage() {
     }
   }, [dark]);
 
+  const toggleTheme = () => {
+    const nextTheme = !dark;
+    setDark(nextTheme);
+    document.documentElement.classList.toggle("dark", nextTheme);
+    localStorage.setItem("theme", nextTheme ? "dark" : "light");
+  };
+
   const t = COPY[lang];
   const whatsappUrl =
     lang === "en" ? "https://wa.link/3oa828" : "https://wa.link/1d7mwg";
 
   return (
     <div className="min-h-screen bg-brand-lightBg font-sans text-slate-900 antialiased transition-colors duration-300 dark:bg-brand-darkBg dark:text-slate-100">
-      <header className="sticky top-0 z-50 border-b border-slate-200/90 bg-brand-lightBg/90 shadow-sm backdrop-blur-md transition-colors duration-300 dark:border-slate-800/80 dark:bg-brand-darkBg/90">
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3.5 sm:px-6 lg:px-8">
-          <a
+      <header className="fixed left-0 right-0 top-0 z-50 px-3 py-3 sm:px-5 sm:py-3.5">
+        <nav className="mx-auto flex min-h-[58px] max-w-6xl items-center justify-between gap-2.5 rounded-2xl border border-slate-200/80 bg-white/80 px-3.5 py-2 shadow-xl backdrop-blur-xl dark:border-white/10 dark:bg-slate-900/80 sm:min-h-[60px] sm:gap-4 sm:px-4">
+        <div className="flex min-w-0 items-center gap-2 sm:gap-3">
+        <Link
+            to="/"
+            className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-xl border border-brand-accent/30 bg-brand-accent/10 px-2.5 text-xs font-semibold text-brand-accent transition hover:bg-brand-accent hover:text-white sm:h-10 sm:gap-2 sm:px-3 sm:text-sm"
+        >
+            <ArrowLeft size={16} />
+            <span className="max-sm:hidden">Home</span>
+        </Link>
+
+        <a
             href="#top"
-            className="shrink-0 text-base font-extrabold tracking-tight text-slate-900 transition-opacity hover:opacity-80 dark:text-white sm:text-lg"
-          >
-            SOUYAN<span className="ml-[2px] text-brand-accent">DEV</span>
-          </a>
+            className="flex min-w-0 shrink-0 items-center gap-2.5 text-base font-bold tracking-tight transition hover:opacity-90 sm:text-lg"
+        >
+            <span className="max-sm:hidden flex h-8 w-8 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-brand-accent/40 bg-brand-accent/10 shadow-sm">
+            <img
+                src={logoUrl}
+                alt="Souyan"
+                className="h-full w-full object-cover"
+            />
+            </span>
 
-          <nav className="hidden items-center gap-6 md:flex">
-            <a
-              href="#services"
-              className="text-sm font-medium text-slate-600 transition-colors hover:text-brand-accent dark:text-slate-300 dark:hover:text-brand-accent"
-            >
-              {t.navServices}
-            </a>
-            <a
-              href="#promo"
-              className="text-sm font-medium text-slate-600 transition-colors hover:text-brand-accent dark:text-slate-300 dark:hover:text-brand-accent"
-            >
-              {t.navPromo}
-            </a>
-            <a
-              href="#payments"
-              className="text-sm font-medium text-slate-600 transition-colors hover:text-brand-accent dark:text-slate-300 dark:hover:text-brand-accent"
-            >
-              {t.navPayments}
-            </a>
-            <a
-              href="#open-source"
-              className="text-sm font-medium text-slate-600 transition-colors hover:text-brand-accent dark:text-slate-300 dark:hover:text-brand-accent"
-            >
-              {t.navOpenSource}
-            </a>
-            <a
-              href="#contact"
-              className="text-sm font-medium text-slate-600 transition-colors hover:text-brand-accent dark:text-slate-300 dark:hover:text-brand-accent"
-            >
-              {t.navContact}
-            </a>
-          </nav>
+            <span className="max-sm:hidden truncate font-semibold text-slate-900 dark:text-white sm:inline">
+            Souyan<span className="font-extrabold text-brand-accent">Dev</span>
+            </span>
+        </a>
+        </div>
 
-          <div className="flex items-center gap-1.5 sm:gap-2">
+          <div className="ml-auto hidden items-center gap-1 lg:flex">
+            {[
+              { href: "#services", label: t.navServices },
+              { href: "#promo", label: t.navPromo },
+              { href: "#payments", label: t.navPayments },
+              { href: "#open-source", label: t.navOpenSource },
+              { href: "#contact", label: t.navContact },
+            ].map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                className="rounded-xl px-3.5 py-2 text-xs font-semibold text-slate-600 transition hover:bg-brand-accent/10 hover:text-brand-accent dark:text-slate-300 dark:hover:text-white"
+              >
+                {item.label}
+              </a>
+            ))}
+          </div>
+
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
             <div
               role="group"
               aria-label="Language"
-              className="inline-flex items-center rounded-lg border border-slate-200 bg-white p-0.5 shadow-sm dark:border-slate-800 dark:bg-slate-900"
+              className="inline-flex h-9 items-center rounded-xl border border-slate-200/80 bg-slate-50/50 p-0.5 dark:border-white/10 dark:bg-slate-800/50 sm:h-10"
             >
               {(["en", "id"] as Lang[]).map((option) => (
                 <button
                   key={option}
                   type="button"
+                  aria-pressed={lang === option}
                   onClick={() => setLang(option)}
-                  className={`rounded-md px-2 py-1 text-[11px] font-bold uppercase tracking-wide transition-all duration-200 sm:px-2.5 ${
+                  className={`h-full rounded-lg px-2 text-[11px] font-bold uppercase tracking-wide transition sm:px-2.5 ${
                     lang === option
                       ? "bg-brand-accent text-white shadow-sm"
-                      : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+                      : "text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
                   }`}
                 >
                   {option}
@@ -434,17 +451,18 @@ export default function ServicesPage() {
             <div
               role="group"
               aria-label="Currency"
-              className="inline-flex items-center rounded-lg border border-slate-200 bg-white p-0.5 shadow-sm dark:border-slate-800 dark:bg-slate-900"
+              className="inline-flex h-9 items-center rounded-xl border border-slate-200/80 bg-slate-50/50 p-0.5 dark:border-white/10 dark:bg-slate-800/50 sm:h-10"
             >
               {(["IDR", "USD"] as Currency[]).map((option) => (
                 <button
                   key={option}
                   type="button"
+                  aria-pressed={currency === option}
                   onClick={() => setCurrency(option)}
-                  className={`rounded-md px-2 py-1 text-[11px] font-bold tracking-wide transition-all duration-200 sm:px-2.5 ${
+                  className={`h-full rounded-lg px-2 text-[11px] font-bold tracking-wide transition sm:px-2.5 ${
                     currency === option
                       ? "bg-brand-accent text-white shadow-sm"
-                      : "text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white"
+                      : "text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
                   }`}
                 >
                   {option}
@@ -454,72 +472,60 @@ export default function ServicesPage() {
 
             <button
               type="button"
-              onClick={() => setDark((prev) => !prev)}
-              aria-label="Toggle theme"
-              className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 shadow-sm transition-colors duration-200 hover:border-brand-accent hover:text-brand-accent dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200"
+              onClick={toggleTheme}
+              aria-label={
+                dark ? "Switch to light theme" : "Switch to dark theme"
+              }
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200/80 bg-slate-50/50 text-slate-700 transition duration-200 hover:scale-105 hover:bg-brand-accent/10 dark:border-white/10 dark:bg-slate-800/50 dark:text-slate-200 sm:h-10 sm:w-10"
             >
-              {dark ? <FiSun size={15} /> : <FiMoon size={15} />}
+              {dark ? (
+                <FiSun size={17} className="text-amber-400" />
+              ) : (
+                <FiMoon size={17} className="text-slate-700" />
+              )}
             </button>
 
             <button
               type="button"
               onClick={() => setMenuOpen((prev) => !prev)}
-              aria-label="Toggle menu"
-              className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-700 shadow-sm transition-colors duration-200 hover:border-brand-accent hover:text-brand-accent dark:border-slate-800 dark:bg-slate-900 dark:text-slate-200 md:hidden"
+              aria-label="Toggle Navigation Menu"
+              aria-expanded={menuOpen}
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200/80 bg-slate-50/50 text-slate-700 transition dark:border-white/10 dark:bg-slate-800/50 dark:text-slate-200 lg:hidden"
             >
-              {menuOpen ? <FiX size={16} /> : <FiMenu size={16} />}
+              {menuOpen ? <FiX size={18} /> : <FiMenu size={18} />}
             </button>
           </div>
-        </div>
+        </nav>
 
         {menuOpen && (
-          <nav className="border-t border-slate-200 bg-brand-lightBg px-4 py-3 dark:border-slate-800 dark:bg-brand-darkBg md:hidden">
-            <div className="flex flex-col gap-1.5">
-              <a
-                href="#services"
-                onClick={() => setMenuOpen(false)}
-                className="rounded-lg px-2.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-200/60 dark:text-slate-200 dark:hover:bg-slate-800/60"
-              >
-                {t.navServices}
-              </a>
-              <a
-                href="#promo"
-                onClick={() => setMenuOpen(false)}
-                className="rounded-lg px-2.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-200/60 dark:text-slate-200 dark:hover:bg-slate-800/60"
-              >
-                {t.navPromo}
-              </a>
-              <a
-                href="#payments"
-                onClick={() => setMenuOpen(false)}
-                className="rounded-lg px-2.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-200/60 dark:text-slate-200 dark:hover:bg-slate-800/60"
-              >
-                {t.navPayments}
-              </a>
-              <a
-                href="#open-source"
-                onClick={() => setMenuOpen(false)}
-                className="rounded-lg px-2.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-200/60 dark:text-slate-200 dark:hover:bg-slate-800/60"
-              >
-                {t.navOpenSource}
-              </a>
-              <a
-                href="#contact"
-                onClick={() => setMenuOpen(false)}
-                className="rounded-lg px-2.5 py-2 text-sm font-medium text-slate-700 hover:bg-slate-200/60 dark:text-slate-200 dark:hover:bg-slate-800/60"
-              >
-                {t.navContact}
-              </a>
+          <div className="mx-auto mt-2 max-w-6xl rounded-2xl border border-slate-200/80 bg-white/95 p-3 shadow-2xl backdrop-blur-2xl dark:border-white/10 dark:bg-slate-900/95 lg:hidden">
+            <div className="flex flex-col gap-1">
+              {[
+                { href: "#services", label: t.navServices },
+                { href: "#promo", label: t.navPromo },
+                { href: "#payments", label: t.navPayments },
+                { href: "#open-source", label: t.navOpenSource },
+                { href: "#contact", label: t.navContact },
+              ].map((item) => (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMenuOpen(false)}
+                  className="flex w-full items-center justify-between rounded-xl px-4 py-3 text-left text-sm font-semibold text-slate-700 transition hover:bg-brand-accent/10 hover:text-brand-accent dark:text-slate-200 dark:hover:text-white"
+                >
+                  {item.label}
+                </a>
+              ))}
             </div>
-          </nav>
+          </div>
         )}
       </header>
 
       <main
         id="top"
-        className="mx-auto max-w-6xl px-4 pb-20 pt-14 sm:px-6 sm:pt-20 lg:px-8"
-      >
-        <section className="max-w-3xl">
+        className="mx-auto max-w-6xl scroll-mt-28 px-4 pb-20 pt-28 sm:px-6 sm:pt-32 lg:px-8"
+        >
+        <section className="max-w-5xl">
           <h1 className="text-3xl font-extrabold leading-tight tracking-tight text-slate-900 dark:text-white sm:text-5xl">
             {t.heroTitle}{" "}
             <span className="text-brand-accent">{t.heroAccent}</span>
