@@ -365,6 +365,10 @@ export default function ServicesPage() {
     }
   }, [dark]);
 
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    }, []);
+
   const toggleTheme = () => {
     const nextTheme = !dark;
     setDark(nextTheme);
