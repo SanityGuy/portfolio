@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faGithub } from "@fortawesome/free-brands-svg-icons";
@@ -7,16 +8,15 @@ import { Link, useLocation } from "react-router-dom";
 import logoUrl from "/android-chrome-192x192.png";
 
 const navigation = [
-  { label: "Projects", path: "/projects", hash: "#projects" },
-  { label: "Contact", path: "/contacts", hash: "#contact" },
+  { label: "Projects", to: "/#projects" },
+  { label: "Freelance", to: "/#freelance" },
+  { label: "Contact", to: "/#contact" },
 ];
 
 export default function NavBar() {
   const [darkMode, setDarkMode] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
-
-  const isHomePage = location.pathname === "/" || location.pathname === "";
 
   useEffect(() => {
     const storedTheme = localStorage.getItem("theme");
@@ -41,33 +41,42 @@ export default function NavBar() {
     document.documentElement.classList.toggle("dark", prefersDark);
   }, []);
 
+  useEffect(() => {
+    setMobileMenuOpen(false);
+
+    if (location.hash) {
+      const hash = decodeURIComponent(location.hash.slice(1));
+
+      requestAnimationFrame(() => {
+        document.getElementById(hash)?.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+      });
+    } else {
+      window.scrollTo({
+        top: 0,
+        behavior: "instant",
+      });
+    }
+  }, [location.pathname, location.hash]);
+
   const toggleTheme = () => {
     const nextTheme = !darkMode;
+
     setDarkMode(nextTheme);
     document.documentElement.classList.toggle("dark", nextTheme);
     localStorage.setItem("theme", nextTheme ? "dark" : "light");
   };
 
-  const handleNavClick = (hash: string) => {
-    setMobileMenuOpen(false);
-
-    if (isHomePage) {
-      const element = document.querySelector(hash);
-      if (element) {
-        element.scrollIntoView({
-          behavior: "smooth",
-          block: "start",
-        });
-      }
-    }
-  };
+  const navLinkClass =
+    "rounded-xl px-4 py-2 text-xs font-semibold text-slate-600 transition hover:bg-brand-accent/10 hover:text-brand-accent dark:text-slate-300 dark:hover:text-white";
 
   return (
     <header className="fixed left-0 right-0 top-0 z-50 px-3 py-3 sm:px-5 sm:py-3.5">
       <nav className="mx-auto flex min-h-[58px] max-w-6xl items-center justify-between gap-3 rounded-2xl border border-slate-200/80 bg-white/80 px-3.5 py-2 shadow-xl backdrop-blur-xl dark:border-white/10 dark:bg-slate-900/80 sm:min-h-[60px] sm:gap-4 sm:px-4">
         <Link
-          to="/"
-          onClick={() => handleNavClick("#hero")}
+          to="/#hero"
           className="flex min-w-0 shrink-0 items-center gap-2.5 text-base font-bold tracking-tight transition hover:opacity-90 sm:text-lg"
         >
           <span
@@ -76,37 +85,26 @@ export default function NavBar() {
           >
             <img
               src={logoUrl}
-              alt="Souyan"
+              alt=""
               className="h-full w-full object-cover"
             />
           </span>
 
           <span className="truncate font-semibold text-slate-900 dark:text-white">
-            Souyan<span className="text-brand-accent font-extrabold">Dev</span>
+            Souyan<span className="font-extrabold text-brand-accent">Dev</span>
           </span>
         </Link>
 
         <div className="ml-auto hidden items-center gap-1.5 md:flex">
-          {navigation.map((item) =>
-            isHomePage ? (
-              <button
-                key={item.label}
-                type="button"
-                onClick={() => handleNavClick(item.hash)}
-                className="rounded-xl px-4 py-2 text-xs font-semibold text-slate-600 transition hover:bg-brand-accent/10 hover:text-brand-accent dark:text-slate-300 dark:hover:text-white"
-              >
-                {item.label}
-              </button>
-            ) : (
-              <Link
-                key={item.label}
-                to={item.path}
-                className="rounded-xl px-4 py-2 text-xs font-semibold text-slate-600 transition hover:bg-brand-accent/10 hover:text-brand-accent dark:text-slate-300 dark:hover:text-white"
-              >
-                {item.label}
-              </Link>
-            )
-          )}
+          {navigation.map((item) => (
+            <Link
+              key={item.label}
+              to={item.to}
+              className={navLinkClass}
+            >
+              {item.label}
+            </Link>
+          ))}
         </div>
 
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
@@ -139,13 +137,18 @@ export default function NavBar() {
 
             <span className="hidden sm:inline">GitHub</span>
 
-            <ExternalLink size={14} className="transition-colors group-hover:text-white" />
+            <ExternalLink
+              size={14}
+              className="transition-colors group-hover:text-white"
+            />
           </a>
 
           <button
             type="button"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
             aria-label="Toggle Navigation Menu"
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-navigation"
             className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200/80 bg-slate-50/50 text-slate-700 transition dark:border-white/10 dark:bg-slate-800/50 dark:text-slate-200 md:hidden"
           >
             {mobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
@@ -154,29 +157,21 @@ export default function NavBar() {
       </nav>
 
       {mobileMenuOpen && (
-        <div className="mx-auto mt-2 max-w-6xl rounded-2xl border border-slate-200/80 bg-white/95 p-3 shadow-2xl backdrop-blur-2xl dark:border-white/10 dark:bg-slate-900/95 md:hidden">
+        <div
+          id="mobile-navigation"
+          className="mx-auto mt-2 max-w-6xl rounded-2xl border border-slate-200/80 bg-white/95 p-3 shadow-2xl backdrop-blur-2xl dark:border-white/10 dark:bg-slate-900/95 md:hidden"
+        >
           <div className="flex flex-col gap-1">
-            {navigation.map((item) =>
-              isHomePage ? (
-                <button
-                  key={item.label}
-                  type="button"
-                  onClick={() => handleNavClick(item.hash)}
-                  className="flex w-full items-center justify-between rounded-xl px-4 py-3 text-left text-sm font-semibold text-slate-700 transition hover:bg-brand-accent/10 hover:text-brand-accent dark:text-slate-200 dark:hover:text-white"
-                >
-                  {item.label}
-                </button>
-              ) : (
-                <Link
-                  key={item.label}
-                  to={item.path}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="flex w-full items-center justify-between rounded-xl px-4 py-3 text-left text-sm font-semibold text-slate-700 transition hover:bg-brand-accent/10 hover:text-brand-accent dark:text-slate-200 dark:hover:text-white"
-                >
-                  {item.label}
-                </Link>
-              )
-            )}
+            {navigation.map((item) => (
+              <Link
+                key={item.label}
+                to={item.to}
+                onClick={() => setMobileMenuOpen(false)}
+                className="flex w-full items-center justify-between rounded-xl px-4 py-3 text-left text-sm font-semibold text-slate-700 transition hover:bg-brand-accent/10 hover:text-brand-accent dark:text-slate-200 dark:hover:text-white"
+              >
+                {item.label}
+              </Link>
+            ))}
           </div>
         </div>
       )}
